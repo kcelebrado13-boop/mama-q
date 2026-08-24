@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAMA-Q | Maternal Awareness and Mobile Access</title>
+<style>
+  :root{
+    --navy:#173b57;
+    --blue:#245777;
+    --pink:#d85d7a;
+    --soft-pink:#fff1f4;
+    --gold:#d6a900;
+    --cream:#fffaf6;
+    --text:#263746;
+    --muted:#687782;
+    --white:#fff;
+    --shadow:0 4px 18px rgba(23,59,87,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--cream);color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+  }
+  .hero{
+    background:linear-gradient(145deg,#173b57,#285b79);
+    color:white;text-align:center;padding:34px 20px 30px;
+  }
+  .hero h1{font-size:42px;margin:0 0 8px;font-weight:800;letter-spacing:1px}
+  .hero h2{font-size:21px;max-width:650px;margin:0 auto 10px}
+  .tagline{font-size:20px;margin:0 0 20px}
+  .lang button{
+    border:0;border-radius:14px;padding:12px 28px;margin:4px;
+    font-size:16px;font-weight:700;background:white;color:var(--navy);cursor:pointer;
+  }
+  .container{max-width:900px;margin:auto;padding:22px 16px 40px}
+  .notice{
+    background:#fff2c8;border-left:8px solid #d8ad00;border-radius:16px;
+    padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow)
+  }
+  .notice strong{font-size:18px}
+  .section{
+    background:white;border-radius:18px;margin:16px 0;box-shadow:var(--shadow);
+    overflow:hidden;border:1px solid #eee;
+  }
+  .section button{
+    width:100%;border:0;background:white;text-align:left;padding:20px;
+    display:flex;align-items:center;gap:15px;cursor:pointer;color:var(--navy);
+  }
+  .icon{
+    width:50px;height:50px;min-width:50px;border-radius:50%;
+    display:grid;place-items:center;background:#eaf2f7;font-size:27px;
+  }
+  .title{font-size:23px;font-weight:800;flex:1}
+  .chevron{font-size:24px;transition:.25s}
+  .section.open .chevron{transform:rotate(180deg)}
+  .content{display:none;padding:0 22px 24px 85px;color:var(--muted)}
+  .section.open .content{display:block}
+  .content h3{color:var(--navy);margin:20px 0 7px;font-size:18px}
+  .content h4{color:var(--pink);margin:16px 0 5px}
+  .content ul{padding-left:20px}
+  .content li{margin:7px 0}
+  .redflag{background:#fff0f3;border-left:5px solid var(--pink);padding:13px 15px;border-radius:10px;color:#59313b}
+  .bluebox{background:#eef7fb;border-left:5px solid var(--blue);padding:13px 15px;border-radius:10px}
+  .footer{
+    background:var(--navy);color:white;text-align:center;padding:25px 15px;
+    margin-top:30px;font-size:14px
+  }
+  .small{font-size:14px}
+  @media(max-width:600px){
+    .hero h1{font-size:34px}
+    .hero h2{font-size:18px}
+    .title{font-size:20px}
+    .content{padding-left:22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>MAMA-Q</h1>
+  <h2>Maternal Awareness and Mobile Access through QR Education</h2>
+  <p class="tagline">Scan. Learn. Recognize. Act.</p>
+  <div class="lang">
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ar')">العربية</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="notice">
+    <strong>Important:</strong> This digital prototype supports antenatal education.
+    It does not replace assessment or medical advice. For urgent or concerning symptoms,
+    contact the appropriate maternity/emergency service.
+  </div>
+
+  <div id="sections">
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">🚨</span><span class="title">Pregnancy Warning Signs</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Some symptoms during pregnancy need prompt professional assessment.</p>
+        <div class="redflag">
+          <strong>Seek prompt maternity/emergency assessment for:</strong>
+          <ul>
+            <li>Bleeding during pregnancy.</li>
+            <li>Severe or sudden abdominal or pelvic pain.</li>
+            <li>Severe headache, especially with concerning visual symptoms.</li>
+            <li>Symptoms that feel severe, sudden, or unusual for you.</li>
+          </ul>
+        </div>
+        <h3>What to do</h3>
+        <p>Do not ignore serious or rapidly worsening symptoms. Contact your maternity care team or the appropriate emergency service for local instructions.</p>
+        <p class="small">Saudi MOH and WHO guidance should be followed for local referral instructions.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">🤰</span><span class="title">Antenatal Care Guidance</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Regular antenatal care helps monitor maternal and fetal well-being and provides opportunities for education and prevention.</p>
+        <h3>During routine visits</h3>
+        <ul>
+          <li>Attend scheduled antenatal appointments.</li>
+          <li>Discuss blood pressure, laboratory tests, ultrasound or other assessments recommended by your maternity team.</li>
+          <li>Ask about recommended vaccines, supplements, nutrition and healthy activity.</li>
+          <li>Tell your healthcare professional about new symptoms, medicines, allergies and previous pregnancy concerns.</li>
+        </ul>
+        <h3>Prepare for each visit</h3>
+        <p>Keep a list of medicines and supplements, bring questions you want answered, and report changes in your health.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">👶</span><span class="title">Fetal Movement</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Pay attention to your baby's usual movement pattern. There is no single movement pattern that is normal for every pregnancy.</p>
+        <h3>What to remember</h3>
+        <ul>
+          <li>Become familiar with your baby's usual pattern as pregnancy progresses.</li>
+          <li>Notice a significant reduction or change from your baby's usual movement pattern.</li>
+          <li>If you are concerned about reduced or changed movements, contact your maternity care team promptly for advice.</li>
+        </ul>
+        <div class="redflag">
+          <strong>Important:</strong> Do not wait for a routine appointment if you are concerned about a significant change in your baby's movements. Follow your maternity unit's instructions for assessment.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">💊</span><span class="title">Medication Safety</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Pregnancy can change how medicines affect you and your baby. Always discuss medicines with an appropriate healthcare professional.</p>
+        <h3>Safe practice</h3>
+        <ul>
+          <li>Do not start, stop, or change prescription medicines without professional advice.</li>
+          <li>Tell your healthcare professional about over-the-counter medicines, vitamins, herbs and supplements.</li>
+          <li>Check before taking a medicine you used before pregnancy.</li>
+          <li>Keep medicines in their original containers when possible and follow the prescribed dose.</li>
+        </ul>
+        <div class="bluebox"><strong>Remember:</strong> “Natural” does not automatically mean safe during pregnancy. Ask your healthcare professional before using herbal products or supplements.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">🩺</span><span class="title">Labor &amp; Birth Preparation</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Preparing ahead can help you recognize when to contact your maternity unit and make informed choices during labor.</p>
+        <h3>Plan ahead</h3>
+        <ul>
+          <li>Know where to go and how to contact your maternity service.</li>
+          <li>Prepare important documents and essential items according to your hospital's instructions.</li>
+          <li>Discuss your birth preferences and pain-relief options with your maternity team.</li>
+          <li>Ask when you should call or come to the hospital if contractions, fluid leakage or other symptoms begin.</li>
+        </ul>
+        <h3>When to seek help</h3>
+        <p>Follow the specific instructions provided by your maternity unit because recommendations can vary according to pregnancy and clinical circumstances.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">🍼</span><span class="title">Postpartum &amp; Newborn Care</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>The postpartum period is a time of physical recovery, emotional adjustment and learning newborn care.</p>
+        <h3>Mother</h3>
+        <ul>
+          <li>Attend postpartum follow-up as advised.</li>
+          <li>Ask for help with breastfeeding, pain, wound care, sleep and recovery.</li>
+          <li>Seek professional help for heavy bleeding, severe pain, fever, breathing difficulty, chest pain or other concerning symptoms.</li>
+          <li>Talk to a healthcare professional if you feel persistently overwhelmed, very anxious, hopeless or emotionally unwell.</li>
+        </ul>
+        <h3>Newborn</h3>
+        <ul>
+          <li>Follow your maternity/newborn team's guidance on feeding, cord care and routine follow-up.</li>
+          <li>Ask for urgent assessment if your newborn appears seriously unwell or has concerning breathing, feeding, temperature or responsiveness changes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <button onclick="toggle(this)" aria-expanded="false">
+        <span class="icon">📍</span><span class="title">Local Services &amp; Support</span><span class="chevron">⌄</span>
+      </button>
+      <div class="content">
+        <p>Use your maternity service for individualized advice, assessment and referral.</p>
+        <h3>Know your contacts</h3>
+        <ul>
+          <li>Keep your maternity clinic or hospital contact information accessible.</li>
+          <li>Know the location and route to the appropriate maternity/emergency service.</li>
+          <li>For urgent symptoms, use the emergency pathway recommended by your local healthcare service.</li>
+        </ul>
+        <div class="bluebox">For local referral instructions, follow current Saudi Ministry of Health and hospital guidance.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="notice small">
+    <strong>Education only:</strong> This prototype is for maternal health education and does not replace clinical assessment, diagnosis, treatment or individualized medical advice.
+  </div>
+</main>
+
+<footer class="footer">
+  <strong>MAMA-Q</strong><br>
+  Maternal Awareness and Mobile Access through QR Education<br><br>
+  Armed Forces Hospital, King Abdulaziz Naval Base, Jubail, Saudi Arabia
+</footer>
+
+<script>
+function toggle(btn){
+  const section = btn.parentElement;
+  const isOpen = section.classList.contains('open');
+  document.querySelectorAll('.section.open').forEach(s => {
+    s.classList.remove('open');
+    s.querySelector('button').setAttribute('aria-expanded','false');
+  });
+  if(!isOpen){
+    section.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  }
+}
+function setLanguage(lang){
+  if(lang === 'ar'){
+    alert('Arabic version: connect this button to your Arabic content page when it is ready.');
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+</script>
+</body>
+</html>
