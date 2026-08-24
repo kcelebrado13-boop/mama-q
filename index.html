@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMA-Q | Maternal Awareness & Mobile Access</title>
+<style>
+:root{--navy:#17324d;--rose:#9b5268;--cream:#fffaf7;--ink:#24313d;--muted:#64727e;--white:#fff}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--navy),#315a76);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0 0 5px;font-size:30px} header p{margin:4px 0}
+.container{max-width:900px;margin:auto;padding:20px}
+.notice{background:#fff3cd;border-left:5px solid #d39e00;padding:14px;margin:18px 0;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:white;border-radius:14px;padding:18px;box-shadow:0 2px 10px #00000012;border:1px solid #eadfe3}
+.card h2{margin-top:0;color:var(--navy);font-size:20px}.card p{color:var(--muted)}
+button,.lang{border:0;border-radius:8px;padding:10px 14px;background:var(--rose);color:white;font-weight:bold;cursor:pointer}
+.lang{background:white;color:var(--navy);border:1px solid #ddd;margin:3px}
+ul{padding-left:22px}.ar{direction:rtl;text-align:right}.hidden{display:none}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+a{color:var(--rose);font-weight:bold}
+.source{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>MAMA-Q</h1>
+<p><strong>Maternal Awareness and Mobile Access through QR Education</strong></p>
+<p>Scan. Learn. Recognize. Act.</p>
+<div><button class="lang" onclick="setLang('en')">English</button><button class="lang" onclick="setLang('ar')">العربية</button></div>
+</header>
+
+<div class="container">
+<div class="notice">
+<strong>Important:</strong> This digital prototype supports antenatal education. It does not replace assessment or medical advice.
+For urgent or concerning symptoms, contact the appropriate maternity/emergency service.
+</div>
+
+<section id="en">
+<div class="grid">
+<div class="card"><h2>🚨 Pregnancy Warning Signs</h2>
+<p>Seek prompt professional assessment for concerning symptoms such as vaginal bleeding, severe abdominal/pelvic pain, severe headache or other serious symptoms.</p>
+<ul><li>Bleeding during pregnancy</li><li>Severe or sudden abdominal/pelvic pain</li><li>Severe headache or concerning visual symptoms</li><li>Symptoms that feel severe, sudden, or unusual</li></ul>
+<p class="source">Saudi MOH and WHO guidance should be followed for local referral instructions.</p></div>
+
+<div class="card"><h2>👶 Fetal Movement</h2>
+<p>Pay attention to your baby's usual movement pattern. If you notice a concerning reduction or change, contact your maternity care team promptly for advice.</p>
+</div>
+
+<div class="card"><h2>💊 Medication Safety</h2>
+<p>Do not start, stop, or change prescription medicines, over-the-counter medicines, herbs, or supplements without discussing them with your healthcare professional.</p>
+</div>
+
+<div class="card"><h2>🥗 Pregnancy Nutrition</h2>
+<p>Follow your antenatal team's nutrition advice and attend scheduled antenatal visits. Ask your nurse or doctor about supplements and dietary needs specific to your pregnancy.</p>
+</div>
+
+<div class="card"><h2>🏥 When to Seek Care</h2>
+<p>If a symptom is severe, sudden, worsening, or concerning, do not rely on online information for self-diagnosis. Contact your maternity team or appropriate emergency service.</p>
+</div>
+
+<div class="card"><h2>🤱 Breastfeeding & Birth Preparation</h2>
+<p>Use your antenatal visits to discuss birth planning, breastfeeding preparation, infant feeding, and questions about the early postpartum period.</p>
+</div>
+</div>
+
+<h2>Quick “What should I do?” check</h2>
+<div class="card">
+<p><strong>If I have a concerning pregnancy symptom:</strong></p>
+<ol><li>Do not self-diagnose from social media.</li><li>Use the advice given by your maternity/antenatal team.</li><li>For severe or urgent symptoms, seek emergency/maternity care promptly.</li></ol>
+</div>
+
+<h2>Trusted resources</h2>
+<div class="card">
+<p><a href="https://www.moh.gov.sa/en/healthawareness/educationalcontent/wh/pages/first-visit-pregnant-woman-health-center.aspx" target="_blank">Saudi Ministry of Health — Pregnancy care</a></p>
+<p><a href="https://www.moh.gov.sa/en/healthawareness/educationalcontent/wh/pages/bleeding-during-pregnancy.aspx" target="_blank">Saudi MOH — Bleeding during pregnancy</a></p>
+<p><a href="https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/keeping-well-during-pregnancy-and-after-childbirth" target="_blank">WHO — Keeping well during pregnancy</a></p>
+</div>
+</section>
+
+<section id="ar" class="ar hidden">
+<div class="grid">
+<div class="card"><h2>🚨 علامات الخطر أثناء الحمل</h2>
+<p>اطلبي التقييم الطبي بشكل عاجل عند وجود أعراض مقلقة مثل النزيف المهبلي أو الألم الشديد في البطن/الحوض أو الصداع الشديد أو أي أعراض خطيرة أخرى.</p>
+<ul><li>نزيف أثناء الحمل</li><li>ألم شديد أو مفاجئ في البطن أو الحوض</li><li>صداع شديد أو اضطرابات بصرية مقلقة</li><li>أعراض شديدة أو مفاجئة أو غير معتادة</li></ul>
+</div>
+
+<div class="card"><h2>👶 حركة الجنين</h2>
+<p>انتبهي إلى النمط المعتاد لحركة الجنين. إذا لاحظتِ انخفاضًا أو تغيرًا مقلقًا في الحركة، تواصلي سريعًا مع فريق رعاية الحمل للحصول على التوجيه.</p>
+</div>
+
+<div class="card"><h2>💊 سلامة الأدوية</h2>
+<p>لا تبدئي أو توقفي أو تغيري أي دواء موصوف أو دواء بدون وصفة أو أعشاب أو مكملات دون مناقشة ذلك مع المختص الصحي.</p>
+</div>
+
+<div class="card"><h2>🥗 التغذية أثناء الحمل</h2>
+<p>اتبعي إرشادات فريق رعاية الحمل بشأن التغذية، والتزمي بمواعيد المتابعة. اسألي الممرضة أو الطبيب عن المكملات والاحتياجات الغذائية المناسبة لحالتك.</p>
+</div>
+
+<div class="card"><h2>🏥 متى أطلب الرعاية؟</h2>
+<p>إذا كان العرض شديدًا أو مفاجئًا أو يزداد سوءًا أو يثير القلق، فلا تعتمدي على الإنترنت للتشخيص الذاتي. تواصلي مع فريق رعاية الحمل أو خدمة الطوارئ المناسبة.</p>
+</div>
+
+<div class="card"><h2>🤱 الاستعداد للولادة والرضاعة</h2>
+<p>استفيدي من زيارات الحمل لمناقشة خطة الولادة والاستعداد للرضاعة الطبيعية وتغذية الطفل والأسئلة المتعلقة بفترة ما بعد الولادة.</p>
+</div>
+</div>
+
+<h2>سؤال سريع: ماذا أفعل؟</h2>
+<div class="card">
+<p><strong>إذا ظهرت لدي أعراض مقلقة أثناء الحمل:</strong></p>
+<ol><li>لا تعتمدي على وسائل التواصل الاجتماعي للتشخيص.</li><li>اتبعي إرشادات فريق رعاية الحمل.</li><li>عند وجود أعراض شديدة أو طارئة، اطلبي رعاية الطوارئ/الولادة فورًا.</li></ol>
+</div>
+
+<h2>مصادر موثوقة</h2>
+<div class="card">
+<p><a href="https://www.moh.gov.sa/en/healthawareness/educationalcontent/wh/pages/first-visit-pregnant-woman-health-center.aspx" target="_blank">وزارة الصحة السعودية — رعاية الحمل</a></p>
+<p><a href="https://www.moh.gov.sa/en/healthawareness/educationalcontent/wh/pages/bleeding-during-pregnancy.aspx" target="_blank">وزارة الصحة السعودية — النزيف أثناء الحمل</a></p>
+<p><a href="https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/keeping-well-during-pregnancy-and-after-childbirth" target="_blank">منظمة الصحة العالمية — العناية أثناء الحمل</a></p>
+</div>
+</section>
+</div>
+
+<footer>
+MAMA-Q pilot prototype • Armed Forces Hospital, King Abdulaziz Naval Base, Jubail<br>
+Clinical content must be reviewed and approved by designated hospital personnel before patient deployment.
+</footer>
+
+<script>
+function setLang(lang){
+ document.getElementById('en').classList.toggle('hidden',lang!=='en');
+ document.getElementById('ar').classList.toggle('hidden',lang!=='ar');
+ document.documentElement.lang=lang;
+}
+</script>
+</body>
+</html>
