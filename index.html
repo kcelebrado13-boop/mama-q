@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MAMA-Q Maternal Health Education — bilingual Arabic-English pregnancy education resource.">
+<title>MAMA-Q | Maternal Health Education</title>
+<style>
+:root{
+  --navy:#123b57; --navy2:#1c4e6b; --pink:#d95f7b; --pink2:#f7d9e1;
+  --gold:#d6a900; --cream:#fffaf6; --text:#253746; --muted:#64727d;
+  --white:#fff; --line:#e5e9ec; --shadow:0 8px 25px rgba(18,59,87,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text);line-height:1.65}
+header{background:linear-gradient(135deg,var(--navy),#2c607e);color:#fff;padding:34px 18px 28px;text-align:center}
+.logo{font-size:42px;font-weight:800;letter-spacing:1px;margin:0}
+.subtitle{font-size:20px;font-weight:700;max-width:760px;margin:8px auto}
+.tagline{font-size:18px;margin:8px 0 20px}
+.lang{display:flex;justify-content:center;gap:10px}
+.lang button{border:0;border-radius:14px;padding:12px 22px;font-size:16px;font-weight:700;background:#fff;color:var(--navy);cursor:pointer}
+.lang button.active{background:#f2a5b8;color:#fff}
+.container{max-width:980px;margin:auto;padding:20px 16px 45px}
+.notice{background:#fff3c9;border-left:8px solid var(--gold);padding:18px 20px;border-radius:14px;margin:10px 0 22px;box-shadow:var(--shadow)}
+.notice strong{font-size:18px}
+.intro{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
+h2{color:var(--navy);margin:0 0 10px;font-size:27px}
+h3{color:var(--navy);margin:0 0 8px;font-size:21px}
+.section{background:#fff;border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.section summary{list-style:none;cursor:pointer;padding:19px 20px;font-size:20px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:12px}
+.section summary::-webkit-details-marker{display:none}
+.section summary:after{content:"＋";margin-left:auto;font-size:25px}
+.section[open] summary:after{content:"−"}
+.section .content{padding:0 22px 23px;border-top:1px solid var(--line)}
+.icon{font-size:27px;min-width:34px}
+.card{background:#f8fbfc;border-radius:14px;padding:15px;margin:14px 0}
+.card.pink{background:#fff1f4}
+.card.yellow{background:#fff8dc}
+.card.blue{background:#edf6fb}
+ul{padding-left:23px}
+li{margin:7px 0}
+.checklist li::marker{color:var(--pink)}
+.badge{display:inline-block;background:var(--pink2);color:#9c3d55;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:11px;vertical-align:top;text-align:left}
+th{background:#edf6fb;color:var(--navy)}
+.steps{counter-reset:step}
+.step{display:flex;gap:12px;margin:12px 0}
+.step:before{counter-increment:step;content:counter(step);background:var(--navy);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.footer{background:var(--navy);color:#fff;padding:25px 18px;text-align:center}
+.small{font-size:14px;color:var(--muted)}
+.footer .small{color:#dbe8ef}
+a{color:#0b658e}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] ul{padding-left:0;padding-right:23px}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+[dir="rtl"] .notice{border-left:0;border-right:8px solid var(--gold)}
+[dir="rtl"] .section summary:after{margin-left:0;margin-right:auto}
+@media(max-width:700px){
+  .logo{font-size:34px}.subtitle{font-size:17px}
+  .two{grid-template-columns:1fr}
+  .section summary{font-size:18px}
+  table{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="logo">MAMA-Q</h1>
+  <div class="subtitle" data-en="Maternal Awareness and Mobile Access through QR Education"
+       data-ar="التوعية بصحة الأم والوصول إلى المعلومات عبر رمز QR">Maternal Awareness and Mobile Access through QR Education</div>
+  <div class="tagline" data-en="Scan. Learn. Recognize. Act." data-ar="امسحي. تعلّمي. تعرّفي. تصرّفي.">Scan. Learn. Recognize. Act.</div>
+  <div class="lang">
+    <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+    <button id="arBtn" onclick="setLang('ar')">العربية</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="notice">
+    <strong data-en="Important:" data-ar="مهم:">Important:</strong>
+    <span data-en=" This digital resource supports antenatal education. It does not replace assessment, diagnosis, or medical advice. If symptoms are severe, sudden, or concerning, contact your maternity/emergency service."
+          data-ar=" هذا المورد الرقمي يدعم التثقيف أثناء الحمل. ولا يحل محل التقييم أو التشخيص أو النصيحة الطبية. إذا كانت الأعراض شديدة أو مفاجئة أو مقلقة، تواصلي مع قسم الأمومة أو الطوارئ.">
+      This digital resource supports antenatal education. It does not replace assessment, diagnosis, or medical advice. If symptoms are severe, sudden, or concerning, contact your maternity/emergency service.
+    </span>
+  </div>
+
+  <section class="intro">
+    <h2 data-en="Welcome to MAMA-Q" data-ar="مرحبًا بكِ في MAMA-Q">Welcome to MAMA-Q</h2>
+    <p data-en="MAMA-Q is a simple Arabic-English pregnancy education resource introduced by the nurse during an antenatal visit. The nurse teaches the topic, the mother scans the QR resource, and the nurse checks understanding with two or three simple questions."
+       data-ar="MAMA-Q هو مورد مبسط للتثقيف أثناء الحمل باللغتين العربية والإنجليزية، تقدمه الممرضة أثناء زيارة متابعة الحمل. تشرح الممرضة الموضوع، ثم تمسح الأم رمز QR للوصول إلى المعلومات، وبعد ذلك تتأكد الممرضة من الفهم من خلال سؤالين أو ثلاثة أسئلة بسيطة.">
+      MAMA-Q is a simple Arabic-English pregnancy education resource introduced by the nurse during an antenatal visit. The nurse teaches the topic, the mother scans the QR resource, and the nurse checks understanding with two or three simple questions.
+    </p>
+    <span class="badge" data-en="TEACH" data-ar="التثقيف">TEACH</span>
+    <span class="badge" data-en="SCAN" data-ar="المسح">SCAN</span>
+    <span class="badge" data-en="CHECK" data-ar="التأكد من الفهم">CHECK</span>
+  </section>
+
+  <details class="section" open>
+    <summary><span class="icon">🚨</span><span data-en="Pregnancy Warning Signs — When to Get Help" data-ar="علامات الخطر أثناء الحمل — متى تطلبين المساعدة">Pregnancy Warning Signs — When to Get Help</span></summary>
+    <div class="content">
+      <p data-en="Do not wait for a routine appointment if you have a serious or sudden symptom. When in doubt, contact your maternity care team."
+         data-ar="لا تنتظري موعد المتابعة إذا ظهرت أعراض شديدة أو مفاجئة. إذا كنتِ غير متأكدة، تواصلي مع فريق رعاية الأمومة.">
+        Do not wait for a routine appointment if you have a serious or sudden symptom. When in doubt, contact your maternity care team.
+      </p>
+
+      <div class="card pink">
+        <h3 data-en="Bleeding during pregnancy" data-ar="النزيف أثناء الحمل">Bleeding during pregnancy</h3>
+        <ul>
+          <li data-en="<b>Light spotting:</b> a few pink, red, or brown spots. Tell your maternity team, especially if it is new or continues."
+              data-ar="<b>نزيف خفيف:</b> بضع نقاط وردية أو حمراء أو بنية. أخبري فريق الأمومة، خاصة إذا كان جديدًا أو مستمرًا.">Light spotting: a few pink, red, or brown spots. Tell your maternity team, especially if it is new or continues.</li>
+          <li data-en="<b>Heavier bleeding:</b> blood that needs a pad, is increasing, or is similar to a period. Seek prompt assessment."
+              data-ar="<b>نزيف غزير:</b> نزيف يحتاج إلى فوطة صحية أو يزداد أو يشبه نزيف الدورة. اطلبي التقييم الطبي بسرعة.">Heavier bleeding: blood that needs a pad, is increasing, or is similar to a period. Seek prompt assessment.</li>
+          <li data-en="<b>Emergency warning:</b> heavy bleeding, severe pain, fainting, marked weakness, or feeling very unwell needs urgent care."
+              data-ar="<b>علامة طارئة:</b> النزيف الغزير، الألم الشديد، الإغماء، الضعف الشديد، أو الشعور بتوعك شديد يحتاج إلى رعاية عاجلة.">Emergency warning: heavy bleeding, severe pain, fainting, marked weakness, or feeling very unwell needs urgent care.</li>
+        </ul>
+        <p class="small" data-en="Do not try to decide the cause of bleeding yourself. The amount, color, pregnancy stage, and other symptoms all matter."
+           data-ar="لا تحاولي تحديد سبب النزيف بنفسك. كمية الدم ولونه ومرحلة الحمل والأعراض الأخرى كلها مهمة.">Do not try to decide the cause of bleeding yourself. The amount, color, pregnancy stage, and other symptoms all matter.</p>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h3 data-en="Get urgent assessment for:" data-ar="اطلبي تقييمًا عاجلًا عند وجود:">Get urgent assessment for:</h3>
+          <ul>
+            <li data-en="Severe or sudden abdominal/pelvic pain" data-ar="ألم شديد أو مفاجئ في البطن أو الحوض">Severe or sudden abdominal/pelvic pain</li>
+            <li data-en="Severe headache, especially with vision changes" data-ar="صداع شديد، خاصة مع تغيرات في النظر">Severe headache, especially with vision changes</li>
+            <li data-en="Fainting, severe weakness, or difficulty breathing" data-ar="الإغماء أو الضعف الشديد أو صعوبة التنفس">Fainting, severe weakness, or difficulty breathing</li>
+            <li data-en="Fluid leaking from the vagina" data-ar="نزول سائل من المهبل">Fluid leaking from the vagina</li>
+            <li data-en="Seizure or loss of consciousness" data-ar="تشنجات أو فقدان الوعي">Seizure or loss of consciousness</li>
+            <li data-en="A clear reduction or change in your baby's usual movements" data-ar="انخفاض واضح أو تغير في حركة طفلك المعتادة">A clear reduction or change in your baby's usual movements</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-en="Also tell your care team about:" data-ar="أخبري فريق الرعاية أيضًا عن:">Also tell your care team about:</h3>
+          <ul>
+            <li data-en="Persistent vomiting or inability to keep fluids down" data-ar="القيء المستمر أو عدم القدرة على الاحتفاظ بالسوائل">Persistent vomiting or inability to keep fluids down</li>
+            <li data-en="Fever or feeling very unwell" data-ar="الحمى أو الشعور بتوعك شديد">Fever or feeling very unwell</li>
+            <li data-en="Sudden swelling with headache or vision problems" data-ar="تورم مفاجئ مع صداع أو مشاكل في النظر">Sudden swelling with headache or vision problems</li>
+            <li data-en="Burning or pain when passing urine" data-ar="حرقة أو ألم عند التبول">Burning or pain when passing urine</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">👶</span><span data-en="Fetal Movement — Know Your Baby's Usual Pattern" data-ar="حركة الجنين — تعرفي على النمط المعتاد لحركة طفلك">Fetal Movement — Know Your Baby's Usual Pattern</span></summary>
+    <div class="content">
+      <p data-en="Your baby's movements are an important sign of wellbeing. Learn what is normal for your baby rather than comparing your baby with someone else's."
+         data-ar="حركة طفلك علامة مهمة على سلامته. تعرّفي على النمط الطبيعي لحركة طفلك بدلًا من مقارنة حركته بحركة طفل آخر.">
+        Your baby's movements are an important sign of wellbeing. Learn what is normal for your baby rather than comparing your baby with someone else's.
+      </p>
+      <div class="steps">
+        <div class="step" data-en="<b>Notice:</b> kicks, rolls, stretches, or other movements as your pregnancy progresses." data-ar="<b>لاحظي:</b> الركلات أو التقلبات أو التمدد أو أي حركات أخرى مع تقدم الحمل."><b>Notice:</b> kicks, rolls, stretches, or other movements as your pregnancy progresses.</div>
+        <div class="step" data-en="<b>Learn the pattern:</b> babies have periods when they are more active and periods of sleep." data-ar="<b>تعرّفي على النمط:</b> للطفل فترات يكون فيها أكثر نشاطًا وفترات للنوم."><b>Learn the pattern:</b> babies have periods when they are more active and periods of sleep.</div>
+        <div class="step" data-en="<b>Pay attention to change:</b> if movement is clearly less than usual or the pattern suddenly changes, do not ignore it." data-ar="<b>انتبهي للتغير:</b> إذا أصبحت الحركة أقل بوضوح من المعتاد أو تغير النمط فجأة، فلا تتجاهلي ذلك."><b>Pay attention to change:</b> if movement is clearly less than usual or the pattern suddenly changes, do not ignore it.</div>
+        <div class="step" data-en="<b>Contact your maternity team promptly:</b> they can tell you what to do and whether your baby needs assessment." data-ar="<b>تواصلي سريعًا مع فريق الأمومة:</b> يمكنهم إرشادكِ وتحديد ما إذا كان طفلك يحتاج إلى تقييم."><b>Contact your maternity team promptly:</b> they can tell you what to do and whether your baby needs assessment.</div>
+      </div>
+      <div class="card yellow">
+        <b data-en="Important:" data-ar="مهم:">Important:</b>
+        <span data-en="Do not rely on a home Doppler or try to reassure yourself with food or drinks if your baby's movements are reduced. Contact your maternity service."
+              data-ar="لا تعتمدي على جهاز دوبلر منزلي ولا تحاولي الاطمئنان بنفسك بالطعام أو الشراب إذا انخفضت حركة طفلك. تواصلي مع قسم الأمومة.">
+          Do not rely on a home Doppler or try to reassure yourself with food or drinks if your baby's movements are reduced. Contact your maternity service.
+        </span>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">🥗</span><span data-en="Pregnancy Nutrition — Eat for You and Your Baby" data-ar="تغذية الحمل — غذاء لكِ ولطفلك">Pregnancy Nutrition — Eat for You and Your Baby</span></summary>
+    <div class="content">
+      <p data-en="Aim for regular, balanced meals and enough fluids. Pregnancy is not the time for crash diets or skipping meals to lose weight."
+         data-ar="احرصي على وجبات متوازنة ومنتظمة وشرب كمية كافية من السوائل. الحمل ليس وقتًا للحمية القاسية أو تخطي الوجبات بهدف إنقاص الوزن.">
+        Aim for regular, balanced meals and enough fluids. Pregnancy is not the time for crash diets or skipping meals to lose weight.
+      </p>
+      <div class="two">
+        <div class="card">
+          <h3 data-en="Choose more often" data-ar="اختاري بشكل متكرر">Choose more often</h3>
+          <ul>
+            <li data-en="Vegetables and fruits" data-ar="الخضروات والفواكه">Vegetables and fruits</li>
+            <li data-en="Whole grains such as oats and whole-grain bread" data-ar="الحبوب الكاملة مثل الشوفان وخبز الحبوب الكاملة">Whole grains such as oats and whole-grain bread</li>
+            <li data-en="Protein: eggs, beans, lentils, fish, chicken, or well-cooked meat" data-ar="البروتين: البيض والبقوليات والعدس والأسماك والدجاج أو اللحوم المطهية جيدًا">Protein: eggs, beans, lentils, fish, chicken, or well-cooked meat</li>
+            <li data-en="Pasteurized milk, yogurt, and other dairy foods" data-ar="الحليب واللبن ومنتجات الألبان المبسترة">Pasteurized milk, yogurt, and other dairy foods</li>
+            <li data-en="Healthy fats such as nuts, seeds, and avocado" data-ar="الدهون الصحية مثل المكسرات والبذور والأفوكادو">Healthy fats such as nuts, seeds, and avocado</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-en="Limit or avoid" data-ar="قللي أو تجنبي">Limit or avoid</h3>
+          <ul>
+            <li data-en="Alcohol" data-ar="الكحول">Alcohol</li>
+            <li data-en="Raw or undercooked meat, eggs, and seafood" data-ar="اللحوم والبيض والمأكولات البحرية النيئة أو غير المطهية جيدًا">Raw or undercooked meat, eggs, and seafood</li>
+            <li data-en="Unpasteurized milk or foods made from it" data-ar="الحليب غير المبستر أو الأطعمة المصنوعة منه">Unpasteurized milk or foods made from it</li>
+            <li data-en="High-mercury fish; ask your care team which fish are suitable" data-ar="الأسماك التي تحتوي على مستويات عالية من الزئبق؛ اسألي فريق الرعاية عن الأنواع المناسبة">High-mercury fish; ask your care team which fish are suitable</li>
+            <li data-en="Too much caffeine; follow your maternity team's recommended limit" data-ar="الإفراط في الكافيين؛ اتبعي الحد الذي يوصي به فريق الأمومة">Too much caffeine; follow your maternity team's recommended limit</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card blue">
+        <b data-en="Supplements:" data-ar="المكملات:">Supplements:</b>
+        <span data-en="Take prenatal vitamins and supplements recommended for you. Do not add herbal products or high-dose vitamins without asking your healthcare professional."
+              data-ar="تناولي فيتامينات الحمل والمكملات الموصى بها لكِ. لا تستخدمي المنتجات العشبية أو الجرعات العالية من الفيتامينات دون استشارة المختص الصحي.">
+          Take prenatal vitamins and supplements recommended for you. Do not add herbal products or high-dose vitamins without asking your healthcare professional.
+        </span>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">💊</span><span data-en="Medication Safety" data-ar="سلامة الأدوية">Medication Safety</span></summary>
+    <div class="content">
+      <p data-en="During pregnancy, even medicines sold without a prescription can matter. Always tell your healthcare professional that you are pregnant."
+         data-ar="أثناء الحمل، حتى الأدوية التي تُباع دون وصفة طبية قد تكون مهمة. أخبري دائمًا المختص الصحي بأنكِ حامل.">
+        During pregnancy, even medicines sold without a prescription can matter. Always tell your healthcare professional that you are pregnant.
+      </p>
+      <ul class="checklist">
+        <li data-en="Do not start, stop, or change a prescribed medicine on your own." data-ar="لا تبدئي أو توقفي أو تغيّري دواءً موصوفًا لكِ من تلقاء نفسك.">Do not start, stop, or change a prescribed medicine on your own.</li>
+        <li data-en="Ask before taking painkillers, cold medicines, antacids, vitamins, herbs, or supplements." data-ar="اسألي قبل تناول مسكنات الألم أو أدوية الزكام أو مضادات الحموضة أو الفيتامينات أو الأعشاب أو المكملات.">Ask before taking painkillers, cold medicines, antacids, vitamins, herbs, or supplements.</li>
+        <li data-en="Keep a current list of every medicine and supplement you use." data-ar="احتفظي بقائمة محدثة بكل الأدوية والمكملات التي تستخدمينها.">Keep a current list of every medicine and supplement you use.</li>
+        <li data-en="Follow the dose and timing exactly as instructed." data-ar="اتبعي الجرعة والوقت المحددين بدقة حسب التعليمات.">Follow the dose and timing exactly as instructed.</li>
+        <li data-en="If you accidentally take a medicine that you are unsure about, contact your healthcare service for advice rather than guessing." data-ar="إذا تناولتِ بالخطأ دواءً لستِ متأكدة من سلامته، تواصلي مع الخدمة الصحية للحصول على المشورة بدلًا من التخمين.">If you accidentally take a medicine that you are unsure about, contact your healthcare service for advice rather than guessing.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">⏱️</span><span data-en="True Labor vs False Labor — Easy to Understand" data-ar="المخاض الحقيقي مقابل المخاض الكاذب — بطريقة سهلة">True Labor vs False Labor — Easy to Understand</span></summary>
+    <div class="content">
+      <p data-en="Contractions can be confusing, especially the first time. Use the pattern below as a simple guide, but follow the instructions given by your own maternity team."
+         data-ar="قد تكون الانقباضات مربكة، خاصة في المرة الأولى. استخدمي المقارنة التالية كدليل مبسط، مع الالتزام بتعليمات فريق الأمومة الخاص بكِ.">
+        Contractions can be confusing, especially the first time. Use the pattern below as a simple guide, but follow the instructions given by your own maternity team.
+      </p>
+      <table>
+        <tr>
+          <th data-en="True labor" data-ar="المخاض الحقيقي">True labor</th>
+          <th data-en="False labor / practice contractions" data-ar="المخاض الكاذب / انقباضات التدريب">False labor / practice contractions</th>
+        </tr>
+        <tr>
+          <td data-en="Contractions become stronger over time." data-ar="تزداد الانقباضات قوة مع الوقت.">Contractions become stronger over time.</td>
+          <td data-en="They usually stay mild or do not keep getting stronger." data-ar="غالبًا تبقى خفيفة أو لا تستمر في الازدياد قوة.">They usually stay mild or do not keep getting stronger.</td>
+        </tr>
+        <tr>
+          <td data-en="They become more regular and closer together." data-ar="تصبح أكثر انتظامًا وأقرب إلى بعضها.">They become more regular and closer together.</td>
+          <td data-en="They are often irregular and may come and go." data-ar="غالبًا تكون غير منتظمة وقد تأتي وتختفي.">They are often irregular and may come and go.</td>
+        </tr>
+        <tr>
+          <td data-en="Changing position, resting, or drinking water does not usually stop them." data-ar="تغيير الوضعية أو الراحة أو شرب الماء لا يوقفها عادةً.">Changing position, resting, or drinking water does not usually stop them.</td>
+          <td data-en="They may ease after rest, changing position, or hydration." data-ar="قد تخف بعد الراحة أو تغيير الوضعية أو شرب السوائل.">They may ease after rest, changing position, or hydration.</td>
+        </tr>
+        <tr>
+          <td data-en="The discomfort may start in the back and move toward the front, or be felt strongly in the abdomen/pelvis." data-ar="قد يبدأ الألم في الظهر ويتجه إلى الأمام أو يكون واضحًا في البطن أو الحوض.">The discomfort may start in the back and move toward the front, or be felt strongly in the abdomen/pelvis.</td>
+          <td data-en="The discomfort is often less predictable." data-ar="غالبًا يكون الألم أقل انتظامًا ويمكن أن يتغير.">The discomfort is often less predictable.</td>
+        </tr>
+      </table>
+      <div class="card pink">
+        <b data-en="Call your maternity team urgently if:" data-ar="تواصلي بشكل عاجل مع فريق الأمومة إذا:">Call your maternity team urgently if:</b>
+        <ul>
+          <li data-en="your waters break or you have continuous fluid leakage;" data-ar="نزلت المياه أو كان هناك تسرب مستمر للسوائل؛">your waters break or you have continuous fluid leakage;</li>
+          <li data-en="you have heavy bleeding;" data-ar="حدث نزيف غزير؛">you have heavy bleeding;</li>
+          <li data-en="you have severe or unusual pain;" data-ar="لديكِ ألم شديد أو غير معتاد؛">you have severe or unusual pain;</li>
+          <li data-en="your baby's movements are reduced or clearly different; or" data-ar="انخفضت حركة طفلك أو تغيرت بشكل واضح؛ أو">your baby's movements are reduced or clearly different; or</li>
+          <li data-en="you are unsure what is happening." data-ar="كنتِ غير متأكدة مما يحدث.">you are unsure what is happening.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">🏥</span><span data-en="When to Seek Care" data-ar="متى تطلبين الرعاية">When to Seek Care</span></summary>
+    <div class="content">
+      <div class="two">
+        <div class="card">
+          <h3 data-en="Contact your maternity team" data-ar="تواصلي مع فريق الأمومة">Contact your maternity team</h3>
+          <ul>
+            <li data-en="For new or worsening pregnancy symptoms" data-ar="عند ظهور أعراض جديدة أو تزداد سوءًا">For new or worsening pregnancy symptoms</li>
+            <li data-en="For reduced fetal movement" data-ar="عند انخفاض حركة الجنين">For reduced fetal movement</li>
+            <li data-en="For bleeding or fluid leakage" data-ar="عند حدوث نزيف أو نزول سوائل">For bleeding or fluid leakage</li>
+            <li data-en="When contractions become regular or painful" data-ar="عندما تصبح الانقباضات منتظمة أو مؤلمة">When contractions become regular or painful</li>
+            <li data-en="If you are worried and need advice" data-ar="إذا كنتِ قلقة وتحتاجين إلى المشورة">If you are worried and need advice</li>
+          </ul>
+        </div>
+        <div class="card pink">
+          <h3 data-en="Seek emergency help now" data-ar="اطلبي مساعدة طارئة فورًا">Seek emergency help now</h3>
+          <ul>
+            <li data-en="Heavy bleeding" data-ar="نزيف غزير">Heavy bleeding</li>
+            <li data-en="Severe chest pain or difficulty breathing" data-ar="ألم شديد في الصدر أو صعوبة في التنفس">Severe chest pain or difficulty breathing</li>
+            <li data-en="Fainting, seizure, or loss of consciousness" data-ar="الإغماء أو التشنجات أو فقدان الوعي">Fainting, seizure, or loss of consciousness</li>
+            <li data-en="Severe sudden headache with vision changes" data-ar="صداع شديد ومفاجئ مع تغيرات في النظر">Severe sudden headache with vision changes</li>
+            <li data-en="Severe abdominal pain or feeling seriously unwell" data-ar="ألم شديد في البطن أو شعور شديد بالتوعك">Severe abdominal pain or feeling seriously unwell</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">🍼</span><span data-en="Breastfeeding Preparation & Techniques" data-ar="الاستعداد للرضاعة الطبيعية وتقنياتها">Breastfeeding Preparation & Techniques</span></summary>
+    <div class="content">
+      <h3 data-en="Getting ready before birth" data-ar="الاستعداد قبل الولادة">Getting ready before birth</h3>
+      <ul>
+        <li data-en="Learn basic breastfeeding positions and how to recognize a good latch." data-ar="تعلّمي أوضاع الرضاعة الأساسية وكيفية معرفة أن التقام الطفل للثدي جيد.">Learn basic breastfeeding positions and how to recognize a good latch.</li>
+        <li data-en="Tell your maternity team if you plan to breastfeed so support can be arranged." data-ar="أخبري فريق الأمومة إذا كنتِ تخططين للرضاعة الطبيعية حتى يتم توفير الدعم.">Tell your maternity team if you plan to breastfeed so support can be arranged.</li>
+        <li data-en="Ask about skin-to-skin contact and starting breastfeeding as soon as appropriate after birth." data-ar="اسألي عن ملامسة الجلد للجلد والبدء بالرضاعة في أقرب وقت مناسب بعد الولادة.">Ask about skin-to-skin contact and starting breastfeeding as soon as appropriate after birth.</li>
+      </ul>
+
+      <h3 data-en="Simple breastfeeding positions" data-ar="أوضاع الرضاعة البسيطة">Simple breastfeeding positions</h3>
+      <div class="two">
+        <div class="card"><b data-en="Cradle hold" data-ar="وضعية المهد">Cradle hold</b><p data-en="Baby lies across your front, supported by the arm on the same side as the breast being used." data-ar="يكون الطفل أمامكِ ويدعمه الذراع الموجود في نفس جهة الثدي المستخدم.">Baby lies across your front, supported by the arm on the same side as the breast being used.</p></div>
+        <div class="card"><b data-en="Cross-cradle hold" data-ar="وضعية المهد المعاكس">Cross-cradle hold</b><p data-en="Use the opposite arm to support baby's head and neck. This can make it easier to guide the latch." data-ar="استخدمي الذراع المقابل لدعم رأس ورقبة الطفل. قد تساعد هذه الوضعية على توجيه التقام الطفل للثدي.">Use the opposite arm to support baby's head and neck. This can make it easier to guide the latch.</p></div>
+        <div class="card"><b data-en="Football hold" data-ar="وضعية كرة القدم">Football hold</b><p data-en="Baby is tucked beside you with the legs pointing backward. It can be comfortable after some types of birth." data-ar="يوضع الطفل بجانبكِ مع توجيه ساقيه إلى الخلف. قد تكون مريحة بعد بعض أنواع الولادة.">Baby is tucked beside you with the legs pointing backward. It can be comfortable after some types of birth.</p></div>
+        <div class="card"><b data-en="Side-lying hold" data-ar="وضعية الاستلقاء الجانبي">Side-lying hold</b><p data-en="You and baby lie on your sides. Ask your care team to show you safe positioning, especially for sleep." data-ar="تستلقي الأم والطفل على جانبيهما. اطلبي من فريق الرعاية شرح الوضعية الآمنة، خاصة فيما يتعلق بالنوم.">You and baby lie on your sides. Ask your care team to show you safe positioning, especially for sleep.</p></div>
+      </div>
+
+      <div class="card blue">
+        <h3 data-en="Signs of a good latch" data-ar="علامات التقام الطفل للثدي بشكل جيد">Signs of a good latch</h3>
+        <ul>
+          <li data-en="Baby's mouth opens wide and takes in the nipple and a good amount of the darker area around it." data-ar="يفتح الطفل فمه بشكل واسع ويمسك بالحلمة وجزء جيد من المنطقة الداكنة حولها.">Baby's mouth opens wide and takes in the nipple and a good amount of the darker area around it.</li>
+          <li data-en="Baby's chin is close to the breast and the nose is free or only lightly touching." data-ar="يكون ذقن الطفل قريبًا من الثدي ويكون الأنف حرًا أو يلامس الثدي بشكل خفيف.">Baby's chin is close to the breast and the nose is free or only lightly touching.</li>
+          <li data-en="You can hear or see swallowing after sucking." data-ar="يمكنكِ سماع أو ملاحظة البلع بعد المص.">You can hear or see swallowing after sucking.</li>
+          <li data-en="Breastfeeding should not cause ongoing sharp nipple pain." data-ar="لا ينبغي أن تسبب الرضاعة ألمًا حادًا ومستمرًا في الحلمة.">Breastfeeding should not cause ongoing sharp nipple pain.</li>
+        </ul>
+      </div>
+      <p data-en="If feeding is painful, baby is not feeding well, or you are worried about milk intake or baby's wet diapers, ask the maternity/feeding team for help."
+         data-ar="إذا كانت الرضاعة مؤلمة أو كان الطفل لا يرضع جيدًا أو كنتِ قلقة بشأن كمية الحليب أو الحفاضات المبللة، اطلبي المساعدة من فريق الأمومة أو فريق دعم الرضاعة.">
+        If feeding is painful, baby is not feeding well, or you are worried about milk intake or baby's wet diapers, ask the maternity/feeding team for help.
+      </p>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">🤰</span><span data-en="Preparing for Birth" data-ar="الاستعداد للولادة">Preparing for Birth</span></summary>
+    <div class="content">
+      <ul>
+        <li data-en="Know where you should go when labor starts and keep important phone numbers available." data-ar="اعرفي إلى أين تذهبين عند بدء المخاض واحتفظي بأرقام الهاتف المهمة.">Know where you should go when labor starts and keep important phone numbers available.</li>
+        <li data-en="Prepare transport and a hospital bag before the expected due period." data-ar="جهزي وسيلة النقل وحقيبة المستشفى قبل موعد الولادة المتوقع.">Prepare transport and a hospital bag before the expected due period.</li>
+        <li data-en="Bring your identification, maternity records, medicines list, and other items requested by your hospital." data-ar="أحضري الهوية وملفات متابعة الحمل وقائمة الأدوية وأي أغراض يطلبها المستشفى.">Bring your identification, maternity records, medicines list, and other items requested by your hospital.</li>
+        <li data-en="Discuss pain-relief choices, birth preferences, breastfeeding, and support people with your care team." data-ar="ناقشي خيارات تخفيف الألم وتفضيلات الولادة والرضاعة ومن سيرافقكِ مع فريق الرعاية.">Discuss pain-relief choices, birth preferences, breastfeeding, and support people with your care team.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">🧡</span><span data-en="Postpartum & Newborn Care" data-ar="رعاية ما بعد الولادة ورعاية المولود">Postpartum & Newborn Care</span></summary>
+    <div class="content">
+      <div class="two">
+        <div class="card">
+          <h3 data-en="For mother" data-ar="للأم">For mother</h3>
+          <ul>
+            <li data-en="Keep follow-up appointments and ask about bleeding, pain, wound care, breastfeeding, sleep, and emotional wellbeing." data-ar="التزمي بزيارات المتابعة واسألي عن النزيف والألم والعناية بالجرح والرضاعة والنوم والحالة النفسية.">Keep follow-up appointments and ask about bleeding, pain, wound care, breastfeeding, sleep, and emotional wellbeing.</li>
+            <li data-en="Seek help for heavy bleeding, severe pain, fever, breathing difficulty, severe headache/vision changes, or feeling seriously unwell." data-ar="اطلبي المساعدة عند النزيف الغزير أو الألم الشديد أو الحمى أو صعوبة التنفس أو الصداع الشديد مع تغير النظر أو الشعور بتوعك شديد.">Seek help for heavy bleeding, severe pain, fever, breathing difficulty, severe headache/vision changes, or feeling seriously unwell.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-en="For baby" data-ar="للطفل">For baby</h3>
+          <ul>
+            <li data-en="Feed as advised by your maternity/newborn team and learn the baby's hunger and fullness cues." data-ar="أطعمي الطفل حسب إرشادات فريق الأمومة أو حديثي الولادة وتعلمي علامات الجوع والشبع.">Feed as advised by your maternity/newborn team and learn the baby's hunger and fullness cues.</li>
+            <li data-en="Ask for help if baby is unusually sleepy, feeding poorly, breathing abnormally, has a fever, or looks unwell." data-ar="اطلبي المساعدة إذا كان الطفل خاملًا بشكل غير معتاد أو لا يرضع جيدًا أو يتنفس بشكل غير طبيعي أو لديه حمى أو يبدو مريضًا.">Ask for help if baby is unusually sleepy, feeding poorly, breathing abnormally, has a fever, or looks unwell.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary><span class="icon">📚</span><span data-en="How MAMA-Q Works: Teach–Scan–Check" data-ar="كيف يعمل MAMA-Q: تثقيف — مسح — تأكد">How MAMA-Q Works: Teach–Scan–Check</span></summary>
+    <div class="content">
+      <div class="steps">
+        <div class="step" data-en="<b>TEACH:</b> During the antenatal visit, the nurse introduces one topic and explains the most important points in about 5–10 minutes." data-ar="<b>التثقيف:</b> أثناء زيارة متابعة الحمل، تقدم الممرضة موضوعًا واحدًا وتشرح أهم النقاط خلال نحو 5–10 دقائق."><b>TEACH:</b> During the antenatal visit, the nurse introduces one topic and explains the most important points in about 5–10 minutes.</div>
+        <div class="step" data-en="<b>SCAN:</b> The woman scans the MAMA-Q QR code with her phone and opens the Arabic-English resource." data-ar="<b>المسح:</b> تمسح المرأة رمز QR الخاص بـ MAMA-Q بهاتفها وتفتح المورد العربي-الإنجليزي."><b>SCAN:</b> The woman scans the MAMA-Q QR code with her phone and opens the Arabic-English resource.</div>
+        <div class="step" data-en="<b>CHECK:</b> The nurse asks two or three simple questions to confirm that the mother knows what to watch for and when to seek care." data-ar="<b>التأكد:</b> تطرح الممرضة سؤالين أو ثلاثة أسئلة بسيطة للتأكد من أن الأم تعرف ما الذي يجب الانتباه إليه ومتى تطلب الرعاية."><b>CHECK:</b> The nurse asks two or three simple questions to confirm that the mother knows what to watch for and when to seek care.</div>
+      </div>
+      <div class="card">
+        <h3 data-en="Example check-back questions" data-ar="أمثلة على أسئلة التأكد من الفهم">Example check-back questions</h3>
+        <ul>
+          <li data-en="“What warning sign would make you seek help immediately?”" data-ar="«ما علامة الخطر التي تجعلكِ تطلبين المساعدة فورًا؟»">“What warning sign would make you seek help immediately?”</li>
+          <li data-en="“What would you do if your baby's movements suddenly became less than usual?”" data-ar="«ماذا ستفعلين إذا أصبحت حركة طفلك أقل من المعتاد بشكل مفاجئ؟»">“What would you do if your baby's movements suddenly became less than usual?”</li>
+          <li data-en="“Tell me one difference between true labor and practice contractions.”" data-ar="«اذكري فرقًا واحدًا بين المخاض الحقيقي وانقباضات التدريب.»">“Tell me one difference between true labor and practice contractions.”</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="notice">
+    <strong data-en="Remember:" data-ar="تذكري:">Remember:</strong>
+    <span data-en="MAMA-Q is an education and support tool. Your maternity team remains the best source for advice based on your individual pregnancy."
+          data-ar="MAMA-Q أداة للتثقيف والدعم. يبقى فريق الأمومة الخاص بكِ أفضل مصدر للنصيحة المناسبة لحالتكِ وحملكِ.">
+      MAMA-Q is an education and support tool. Your maternity team remains the best source for advice based on your individual pregnancy.
+    </span>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <strong>MAMA-Q</strong>
+  <p data-en="Maternal Awareness and Mobile Access through QR Education"
+     data-ar="التوعية بصحة الأم والوصول إلى المعلومات عبر رمز QR">Maternal Awareness and Mobile Access through QR Education</p>
+  <div class="small" data-en="For education only. Follow your hospital's and Saudi MOH/WHO guidance for local care and referral instructions."
+       data-ar="للتثقيف فقط. اتبعي تعليمات المستشفى ووزارة الصحة السعودية وإرشادات منظمة الصحة العالمية فيما يتعلق بالرعاية والإحالة المحلية.">
+    For education only. Follow your hospital's and Saudi MOH/WHO guidance for local care and referral instructions.
+  </div>
+  <div class="small" style="margin-top:10px">Armed Forces Hospital, King Abdulaziz Naval Base, Jubail, Saudi Arabia</div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  document.getElementById('enBtn').classList.toggle('active',lang==='en');
+  document.getElementById('arBtn').classList.toggle('active',lang==='ar');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const value=el.getAttribute('data-'+lang);
+    if(value!==null) el.innerHTML=value;
+  });
+  try{localStorage.setItem('mamaq-lang',lang)}catch(e){}
+}
+(function(){
+  let lang='en';
+  try{lang=localStorage.getItem('mamaq-lang')||'en'}catch(e){}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
